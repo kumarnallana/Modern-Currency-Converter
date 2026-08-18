@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRightLeft, Coins } from 'lucide-react';
+import { ArrowRightLeft, Github } from 'lucide-react';
 
 export function App() {
   const options = ["USD", "EUR", "GBP", "JPY", "AUD", "CAD", "CHF", "CNY", "INR"];
@@ -37,115 +37,140 @@ export function App() {
   }, [amount, fromCurrency, toCurrency]);
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-br from-indigo-900 via-purple-900 to-slate-900 p-4 font-sans text-slate-100">
+    <div className="min-h-screen w-full flex flex-col items-center justify-center bg-[#09090b] p-4 font-sans text-zinc-100 relative overflow-hidden">
       
-      {/* Background decorations */}
-      <div className="absolute top-20 left-20 w-72 h-72 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-50 animate-blob"></div>
-      <div className="absolute top-40 right-20 w-72 h-72 bg-cyan-500 rounded-full mix-blend-multiply filter blur-3xl opacity-50 animate-blob animation-delay-2000"></div>
-      <div className="absolute -bottom-8 left-1/2 w-72 h-72 bg-indigo-500 rounded-full mix-blend-multiply filter blur-3xl opacity-50 animate-blob animation-delay-4000"></div>
+      {/* Subtle ambient lighting */}
+      <div className="absolute top-[-10%] left-[-10%] w-[40vw] h-[40vw] bg-zinc-800/30 rounded-full mix-blend-screen filter blur-[100px] opacity-50"></div>
+      <div className="absolute bottom-[-10%] right-[-10%] w-[40vw] h-[40vw] bg-amber-900/20 rounded-full mix-blend-screen filter blur-[100px] opacity-40"></div>
+
+      {/* Header with Github Repo */}
+      <motion.div 
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
+        className="absolute top-8 w-full px-8 flex justify-between items-center max-w-5xl z-20"
+      >
+        <div className="text-xl tracking-widest font-light text-zinc-400">
+          <span className="text-zinc-100 font-medium">CURRENCY</span>.EXCHANGE
+        </div>
+        <a 
+          href="https://github.com/kumarnallana/Modern-Currency-Converter" 
+          target="_blank" 
+          rel="noopener noreferrer"
+          className="flex items-center gap-2 text-sm font-medium text-zinc-400 hover:text-zinc-100 transition-colors duration-300 border border-zinc-800 hover:border-zinc-600 rounded-full px-4 py-2 bg-zinc-900/50 backdrop-blur-md"
+        >
+          <Github className="w-4 h-4" />
+          <span>Repository</span>
+        </a>
+      </motion.div>
 
       <motion.div 
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="relative w-full max-w-md glass rounded-3xl p-8 z-10"
+        initial={{ opacity: 0, scale: 0.95 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+        className="relative w-full max-w-lg z-10"
       >
-        <div className="flex items-center justify-center gap-3 mb-8">
-          <div className="p-3 bg-gradient-to-tr from-indigo-500 to-purple-500 rounded-2xl shadow-lg">
-            <Coins className="w-8 h-8 text-white" />
-          </div>
-          <h1 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-200 to-purple-200">
-            Converter
-          </h1>
-        </div>
-
-        <div className="space-y-6">
-          {/* Amount Input */}
-          <div className="space-y-2">
-            <label htmlFor="amount" className="text-sm font-medium text-slate-300 ml-1">
-              Amount
-            </label>
-            <div className="relative">
-              <input
-                id="amount"
-                type="number"
-                value={amount}
-                onChange={onAmountChange}
-                placeholder="0.00"
-                className="w-full bg-slate-900/50 border border-slate-700/50 rounded-xl px-4 py-4 text-2xl font-semibold text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all duration-300"
-              />
-            </div>
+        <div className="bg-zinc-900/40 backdrop-blur-2xl border border-zinc-800/80 rounded-[2rem] p-10 shadow-2xl shadow-black/50">
+          
+          <div className="mb-10 text-center">
+            <h1 className="text-4xl font-light tracking-tight text-zinc-100 mb-2">
+              Convert Currency
+            </h1>
+            <p className="text-zinc-500 font-light text-sm">
+              Real-time exchange rates with premium accuracy
+            </p>
           </div>
 
-          <div className="flex items-center gap-4 relative">
-            {/* From Currency */}
-            <div className="flex-1 space-y-2">
-              <label className="text-sm font-medium text-slate-300 ml-1">From</label>
-              <select
-                value={fromCurrency}
-                onChange={onCurrencyChange}
-                className="w-full bg-slate-900/50 border border-slate-700/50 rounded-xl px-4 py-3 text-lg font-medium text-white focus:outline-none focus:ring-2 focus:ring-purple-500 appearance-none transition-all duration-300 cursor-pointer"
-              >
-                {options.map((currency) => (
-                  <option key={currency} value={currency} className="bg-slate-900">
-                    {currency}
-                  </option>
-                ))}
-              </select>
+          <div className="space-y-8">
+            {/* Amount Input */}
+            <div className="space-y-3 relative group">
+              <label htmlFor="amount" className="text-xs uppercase tracking-widest font-semibold text-zinc-500 ml-1">
+                Amount
+              </label>
+              <div className="relative flex items-center">
+                <span className="absolute left-4 text-2xl text-zinc-600 font-light">$</span>
+                <input
+                  id="amount"
+                  type="number"
+                  value={amount}
+                  onChange={onAmountChange}
+                  placeholder="0.00"
+                  className="w-full bg-zinc-950/50 border border-zinc-800 rounded-2xl pl-10 pr-4 py-5 text-3xl font-light text-zinc-100 placeholder-zinc-700 focus:outline-none focus:border-amber-500/50 focus:ring-1 focus:ring-amber-500/50 transition-all duration-300"
+                />
+              </div>
             </div>
 
-            {/* Swap Button */}
-            <motion.button
-              whileHover={{ scale: 1.1, rotate: 180 }}
-              whileTap={{ scale: 0.9 }}
-              onClick={swapCurrencies}
-              className="absolute left-1/2 top-[60%] -translate-x-1/2 -translate-y-1/2 p-3 bg-gradient-to-r from-purple-600 to-indigo-600 rounded-full shadow-lg hover:shadow-purple-500/25 border border-white/10 text-white z-10"
-            >
-              <ArrowRightLeft className="w-5 h-5" />
-            </motion.button>
+            <div className="flex items-center gap-4 relative">
+              {/* From Currency */}
+              <div className="flex-1 space-y-3">
+                <label className="text-xs uppercase tracking-widest font-semibold text-zinc-500 ml-1">From</label>
+                <select
+                  value={fromCurrency}
+                  onChange={onCurrencyChange}
+                  className="w-full bg-zinc-950/50 border border-zinc-800 rounded-2xl px-4 py-4 text-xl font-light text-zinc-100 focus:outline-none focus:border-amber-500/50 focus:ring-1 focus:ring-amber-500/50 appearance-none transition-all duration-300 cursor-pointer"
+                >
+                  {options.map((currency) => (
+                    <option key={currency} value={currency} className="bg-zinc-900">
+                      {currency}
+                    </option>
+                  ))}
+                </select>
+              </div>
 
-            {/* To Currency */}
-            <div className="flex-1 space-y-2">
-              <label className="text-sm font-medium text-slate-300 ml-1">To</label>
-              <select
-                value={toCurrency}
-                onChange={onToCurrencyChange}
-                className="w-full bg-slate-900/50 border border-slate-700/50 rounded-xl px-4 py-3 text-lg font-medium text-white focus:outline-none focus:ring-2 focus:ring-purple-500 appearance-none transition-all duration-300 cursor-pointer"
+              {/* Swap Button */}
+              <motion.button
+                whileHover={{ scale: 1.05, rotate: 180 }}
+                whileTap={{ scale: 0.95 }}
+                onClick={swapCurrencies}
+                className="absolute left-1/2 top-[65%] -translate-x-1/2 -translate-y-1/2 p-3 bg-zinc-800 rounded-full shadow-lg border border-zinc-700 text-zinc-300 hover:text-white hover:border-zinc-500 hover:bg-zinc-700 transition-colors z-10"
               >
-                {options.map((currency) => (
-                  <option key={currency} value={currency} className="bg-slate-900">
-                    {currency}
-                  </option>
-                ))}
-              </select>
+                <ArrowRightLeft className="w-5 h-5" />
+              </motion.button>
+
+              {/* To Currency */}
+              <div className="flex-1 space-y-3">
+                <label className="text-xs uppercase tracking-widest font-semibold text-zinc-500 ml-1">To</label>
+                <select
+                  value={toCurrency}
+                  onChange={onToCurrencyChange}
+                  className="w-full bg-zinc-950/50 border border-zinc-800 rounded-2xl px-4 py-4 text-xl font-light text-zinc-100 focus:outline-none focus:border-amber-500/50 focus:ring-1 focus:ring-amber-500/50 appearance-none transition-all duration-300 cursor-pointer"
+                >
+                  {options.map((currency) => (
+                    <option key={currency} value={currency} className="bg-zinc-900">
+                      {currency}
+                    </option>
+                  ))}
+                </select>
+              </div>
             </div>
-          </div>
 
-          {/* Result Area */}
-          <AnimatePresence mode="wait">
-            {amount && convertedAmount > 0 ? (
-              <motion.div
-                key="result"
-                initial={{ opacity: 0, height: 0, marginTop: 0 }}
-                animate={{ opacity: 1, height: 'auto', marginTop: 32 }}
-                exit={{ opacity: 0, height: 0, marginTop: 0 }}
-                className="overflow-hidden"
-              >
-                <div className="glass rounded-2xl p-6 border border-purple-500/30 bg-purple-500/10">
-                  <p className="text-sm text-slate-400 font-medium mb-1">Converted Amount</p>
-                  <div className="flex items-baseline gap-2">
-                    <span className="text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-purple-200">
-                      {convertedAmount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                    </span>
-                    <span className="text-xl font-semibold text-purple-300">{toCurrency}</span>
+            {/* Result Area */}
+            <AnimatePresence mode="wait">
+              {amount && convertedAmount > 0 ? (
+                <motion.div
+                  key="result"
+                  initial={{ opacity: 0, y: 10, filter: "blur(4px)" }}
+                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  exit={{ opacity: 0, y: -10, filter: "blur(4px)" }}
+                  transition={{ duration: 0.4 }}
+                  className="pt-6 border-t border-zinc-800/80"
+                >
+                  <div className="flex flex-col items-center justify-center">
+                    <p className="text-xs uppercase tracking-widest font-semibold text-zinc-500 mb-2">Converted Amount</p>
+                    <div className="flex items-baseline gap-2">
+                      <span className="text-5xl font-light tracking-tight text-white">
+                        {convertedAmount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                      </span>
+                      <span className="text-2xl font-light text-zinc-400">{toCurrency}</span>
+                    </div>
+                    <p className="text-sm text-zinc-600 mt-4 font-light">
+                      1 {fromCurrency} = {(exchangeRates[fromCurrency] / exchangeRates[toCurrency]).toFixed(4)} {toCurrency}
+                    </p>
                   </div>
-                  <p className="text-xs text-slate-400 mt-3 font-medium">
-                    1 {fromCurrency} = {(exchangeRates[fromCurrency] / exchangeRates[toCurrency]).toFixed(4)} {toCurrency}
-                  </p>
-                </div>
-              </motion.div>
-            ) : null}
-          </AnimatePresence>
+                </motion.div>
+              ) : null}
+            </AnimatePresence>
+          </div>
         </div>
       </motion.div>
     </div>
