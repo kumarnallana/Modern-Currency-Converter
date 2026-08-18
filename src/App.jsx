@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRightLeft, Github } from 'lucide-react';
+import { ArrowRightLeft } from 'lucide-react';
 
 export function App() {
   const options = ["USD", "EUR", "GBP", "JPY", "AUD", "CAD", "CHF", "CNY", "INR"];
@@ -59,7 +59,7 @@ export function App() {
           rel="noopener noreferrer"
           className="flex items-center gap-2 text-sm font-medium text-zinc-400 hover:text-zinc-100 transition-colors duration-300 border border-zinc-800 hover:border-zinc-600 rounded-full px-4 py-2 bg-zinc-900/50 backdrop-blur-md"
         >
-          <Github className="w-4 h-4" />
+          <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.24c3-.34 6-1.53 6-6.76a5.2 5.2 0 0 0-1.5-3.78c.15-.45.65-1.78-.15-3.72 0 0-1.2-.38-3.9 1.44a13.38 13.38 0 0 0-7 0C4.9 2.1 3.7 2.48 3.7 2.48c-.8 1.94-.3 3.27-.15 3.72A5.2 5.2 0 0 0 2 8.24c0 5.22 3 6.42 6 6.76-.8.8-1 2.2-1 3.24v4"></path><path d="M9 18c-3.84 1.2-5-2-7-2"></path></svg>
           <span>Repository</span>
         </a>
       </motion.div>
