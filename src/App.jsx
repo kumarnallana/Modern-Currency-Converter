@@ -95,7 +95,7 @@ export function App() {
                   value={amount}
                   onChange={onAmountChange}
                   placeholder="0.00"
-                  className="w-full bg-zinc-950/50 border border-zinc-800 rounded-2xl pl-10 pr-4 py-5 text-3xl font-light text-zinc-100 placeholder-zinc-700 focus:outline-none focus:border-amber-500/50 focus:ring-1 focus:ring-amber-500/50 transition-all duration-300"
+                  className="w-full bg-zinc-950/50 border border-zinc-800 rounded-2xl pl-10 pr-4 py-5 text-3xl font-light text-zinc-100 placeholder-zinc-700 focus:outline-none focus:border-amber-500/50 focus:ring-1 focus:ring-amber-500/50 transition-all duration-300 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                 />
               </div>
             </div>
